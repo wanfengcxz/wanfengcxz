@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="496" height="196" viewBox="0 0 496 196" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub pull requests by wanfengcxz</title>
+  <desc id="desc">As of December 17, 2026, 43 of 87 public pull requests have been merged. 17 in LMDeploy, 12 in dlinfer, and 14 in other repositories.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, "Liberation Sans", sans-serif; fill: #1f2328; }
+    circle { fill: currentColor; }
+    path { stroke: currentColor; }
+    .panel { fill: #ffffff; stroke: #d1d9e0; }
+    .title { fill: #0969da; font-weight: 600; font-size: 18px; }
+    .muted { fill: #59636e; font-size: 13px; }
+    .label { font-size: 14px; }
+    .count { font-size: 14px; font-weight: 600; }
+    .total { font-size: 31px; font-weight: 600; }
+    .blue { color: #2475df; }
+    .teal { color: #129283; }
+    .slate { color: #8493aa; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0f6fc; }
+      .panel { fill: #0d1117; stroke: #3d444d; }
+      .title { fill: #58a6ff; }
+      .muted { fill: #b1bac4; }
+      .blue { color: #58a6ff; }
+      .teal { color: #39c5ac; }
+      .slate { color: #899ab2; }
+    }
+  </style>
+  <rect class="panel" x=".5" y=".5" width="495" height="195" rx="8"/>
+  <text x="23" y="31" class="title">GitHub Stats</text>
+  <text x="471" y="30" text-anchor="end" class="muted">Dec 17, 2026</text>
+  <text x="23" y="55" class="muted">87 public pull requests across 10 repositories</text>
+  <g>
+    <circle class="blue" cx="29" cy="89" r="5"/>
+    <circle class="teal" cx="29" cy="123" r="5"/>
+    <circle class="slate" cx="29" cy="157" r="5"/>
+  </g>
+  <g class="label">
+    <text x="46" y="94">LMDeploy</text>
+    <text x="46" y="128">dlinfer</text>
+    <text x="46" y="162">Other repositories</text>
+  </g>
+  <g class="count" text-anchor="end">
+    <text x="246" y="94">17</text>
+    <text x="246" y="128">12</text>
+    <text x="246" y="162">14</text>
+  </g>
+  <g>
+    <text class="muted" x="253" y="94">merged</text>
+    <text class="muted" x="253" y="128">merged</text>
+    <text class="muted" x="253" y="162">merged</text>
+  </g>
+  <g fill="none" stroke-width="10">
+    <path class="blue" d="M405.92 64.04 A51 51 0 0 1 436.67 154.16"/>
+    <path class="teal" d="M433.63 156.51 A51 51 0 0 1 359.55 140.01"/>
+    <path class="slate" d="M357.80 136.59 A51 51 0 0 1 402.08 64.04"/>
+  </g>
+  <text x="404" y="116" text-anchor="middle" class="total">43</text>
+  <text x="404" y="136" text-anchor="middle" class="muted">merged PRs</text>
+</svg>

@@ -1,17 +1,28 @@
-## 你好，我是王清（Qing Wang）👋
+## Hi, I’m wanfengcxz.
 
-我在做**大模型推理引擎优化**，主要为 [LMDeploy](https://github.com/InternLM/lmdeploy) 和 [dlinfer](https://github.com/DeepLink-org/dlinfer) 开发昇腾（Ascend）NPU 后端。最近关注如何在多轮对话中复用 KV Cache，以及如何用投机解码加快生成。
+I optimize LLM inference engines for Ascend NPUs, focusing on speculative decoding, KV cache management, and quantization.
 
-### 只拷贝几个缓存块，为什么会多占 10.9 GiB 显存？
+![43 merged pull requests across public repositories, including 17 in LMDeploy and 12 in dlinfer](./profile/stats.svg)
 
-调试 Qwen3.5 时，我发现昇腾上的 `index_copy_` 即使只更新少量缓存块，也会申请与整个缓存池一样大的临时空间。
+## Selected pull requests
 
-我把写入方式改成了逐块拷贝。在相同的测试条件下，这一步的临时显存从 **10.9 GiB 降到约 2 MiB**，耗时从 **约 650 ms 降到 1.9 ms**。详见 [LMDeploy #4999](https://github.com/InternLM/lmdeploy/pull/4999)。
+Status as of December 17, 2026.
 
-### 其他已合并的 PR
+| Project / Area | Status | Contribution |
+| --- | --- | --- |
+| LMDeploy · GLM-5.3-Flash | 🟢 Open | [#5163 Enable inference on Ascend A3 with KDA, KPool, and W8A8 MoE](https://github.com/InternLM/lmdeploy/pull/5163) |
+| LMDeploy · KV cache | 🟣 Merged | [#5030 Offload KV cache directly from NPU memory to Mooncake Store](https://github.com/InternLM/lmdeploy/pull/5030) |
+| LMDeploy · Qwen3.5 | 🟣 Merged | [#4721 Enable multi-token prediction on Ascend A3](https://github.com/InternLM/lmdeploy/pull/4721) |
+| dlinfer · Qwen3.5 | 🟣 Merged | [#337 Add recurrent state updates and rejection sampling for speculative decoding](https://github.com/DeepLink-org/dlinfer/pull/337) |
+| LMDeploy · GLM-5.2 | 🟣 Merged | [#4928 Load ModelSlim weights and support sparse attention on Ascend](https://github.com/InternLM/lmdeploy/pull/4928) |
+| dlinfer · GLM-5.2 | 🟣 Merged | [#353 Add W8A8 kernels for linear layers and MoE experts](https://github.com/DeepLink-org/dlinfer/pull/353) |
+| dlinfer · Attention | 🟣 Merged | [#350 Move dense attention and MLA to FIA and unify graph updates](https://github.com/DeepLink-org/dlinfer/pull/350) |
+| LMDeploy · Tool calling | 🟣 Merged | [#5167 Advance the grammar state only on the final prefill chunk](https://github.com/InternLM/lmdeploy/pull/5167) |
 
-- **KV Cache 卸载**　为 Mooncake Store 接入昇腾显存直传，省去主机内存中转。[LMDeploy #5030](https://github.com/InternLM/lmdeploy/pull/5030)
-- **投机解码**　在昇腾 A3 上为 Qwen3.5 接入多 token 预测（MTP）。[LMDeploy #4721](https://github.com/InternLM/lmdeploy/pull/4721) · [dlinfer #337](https://github.com/DeepLink-org/dlinfer/pull/337)
-- **量化推理**　为 GLM-5.2 接入 W8A8 量化、MoE 算子和稀疏注意力。[LMDeploy #4928](https://github.com/InternLM/lmdeploy/pull/4928) · [dlinfer #353](https://github.com/DeepLink-org/dlinfer/pull/353)
-- **图执行**　将 Dense 和 MLA 注意力迁移到 FIA，统一图回放时的参数更新逻辑。[dlinfer #350](https://github.com/DeepLink-org/dlinfer/pull/350)
-- **工具调用**　修复分块 Prefill 提前更新约束解码状态、导致工具调用丢失起始标记的问题。[LMDeploy #5167](https://github.com/InternLM/lmdeploy/pull/5167)
+---
+
+### Contribution history
+
+- [LMDeploy](https://github.com/InternLM/lmdeploy/pulls?q=is%3Apr+author%3Awanfengcxz)
+- [dlinfer](https://github.com/DeepLink-org/dlinfer/pulls?q=is%3Apr+author%3Awanfengcxz)
+- [All public pull requests](https://github.com/search?q=is%3Apr+is%3Apublic+author%3Awanfengcxz&type=pullrequests)
